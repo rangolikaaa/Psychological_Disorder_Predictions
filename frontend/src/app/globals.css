@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core Palette */
+  --bg-canvas: #F8F9F6;        /* Warm Alabaster */
+  --bg-surface: #EFECE6;       /* Soft Linen */
+  --bg-tint: #E3ECEB;          /* Soft Sage Tint */
+  --brand-primary: #5A7D7C;    /* Muted Sage Green */
+  --brand-primary-hover: #486665;
+  --brand-primary-active: #3B5453;
+  --accent-secondary: #7A9EB1; /* Soft Serenity Blue */
+  --accent-secondary-hover: #63879B;
+  --accent-warm: #D4A373;      /* Muted Terracotta / Sand */
+  --crisis-urgent: #C86D51;    /* Muted Terracotta Alert */
+  --crisis-urgent-hover: #AF593E;
+
+  /* Text & Borders */
+  --text-primary: #2C3531;     /* Deep Charcoal */
+  --text-muted: #5C6762;       /* Slate Grey */
+  --border-subtle: #D5DBD7;
+
+  /* Typography & Radii */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius-btn: 10px;
+  --focus-ring: 0 0 0 3px rgba(122, 158, 177, 0.45);
+  --transition-calm: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+body {
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom calming scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-primary);
+}
+
+/* Base Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-btn);
+  transition: var(--transition-calm);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* 1. Primary CTA: "Start Assessment" / "Book a Session" */
+.btn-primary {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--bg-canvas);
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+  color: var(--bg-canvas);
+}
+
+.btn-primary:active {
+  background-color: var(--brand-primary-active);
+  border-color: var(--brand-primary-active);
+}
+
+/* 2. Secondary CTA: "Explore Services" / "How It Works" */
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-tint);
+  color: var(--brand-primary-active);
+  border-color: var(--brand-primary-active);
+}
+
+.btn-secondary:active {
+  background-color: #D5E2E0;
+}
+
+/* 3. Calm / Self-Care Action: "Breathing Exercise" / "Save Note" */
+.btn-calm {
+  background-color: var(--bg-tint);
+  border-color: transparent;
+  color: var(--text-primary);
+}
+
+.btn-calm:hover {
+  background-color: #D5E2E0;
+}
+
+.btn-calm:active {
+  background-color: #C4D5D3;
+}
+
+/* 4. Supportive / Secondary Accent CTA: "Check Availability" / "Journal Prompts" */
+.btn-support {
+  background-color: var(--accent-secondary);
+  border-color: var(--accent-secondary);
+  color: var(--bg-canvas);
+}
+
+.btn-support:hover {
+  background-color: var(--accent-secondary-hover);
+  border-color: var(--accent-secondary-hover);
+  color: var(--bg-canvas);
+}
+
+/* 5. Crisis / Helpline CTA: "24/7 Support Line" (Noticeable without harsh red alarm) */
+.btn-crisis {
+  background-color: var(--crisis-urgent);
+  border-color: var(--crisis-urgent);
+  color: var(--bg-canvas);
+}
+
+.btn-crisis:hover {
+  background-color: var(--crisis-urgent-hover);
+  border-color: var(--crisis-urgent-hover);
+  color: var(--bg-canvas);
+}
+
+.btn-crisis:focus-visible {
+  outline-color: var(--crisis-urgent);
+  box-shadow: 0 0 0 3px rgba(200, 109, 81, 0.35);
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
